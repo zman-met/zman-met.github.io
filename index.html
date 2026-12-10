@@ -173,10 +173,10 @@ h2{font-weight:700;font-size:calc(22px*var(--k));line-height:1.3;margin:0 0 calc
 #s-open .post{font-size:calc(23px*var(--k));color:var(--g2);margin:calc(6px*var(--k)) calc(6px*var(--k)) 0 0;min-height:1.4em;letter-spacing:.01em}
 .loadbar{margin-top:calc(44px*var(--k));width:calc(132px*var(--k));height:calc(20px*var(--k));position:relative;overflow:hidden;opacity:0;box-shadow:inset 0 0 0 calc(2px*var(--k)) #7D857B,inset 0 0 0 calc(4px*var(--k)) #141815;clip-path:polygon(0 calc(3px*var(--k)),calc(3px*var(--k)) calc(3px*var(--k)),calc(3px*var(--k)) 0,calc(100% - calc(3px*var(--k))) 0,calc(100% - calc(3px*var(--k))) calc(3px*var(--k)),100% calc(3px*var(--k)),100% calc(100% - calc(3px*var(--k))),calc(100% - calc(3px*var(--k))) calc(100% - calc(3px*var(--k))),calc(100% - calc(3px*var(--k))) 100%,calc(3px*var(--k)) 100%,calc(3px*var(--k)) calc(100% - calc(3px*var(--k))),0 calc(100% - calc(3px*var(--k))))}
 .loadbar.on{opacity:1}
-.loadbar i{position:absolute;top:calc(6px*var(--k));left:-40px;width:calc(9px*var(--k));height:calc(8px*var(--k));background:var(--sig);box-shadow:inset calc(2px*var(--k)) calc(2px*var(--k)) 0 #C9F0BE,inset -2px -2px 0 #4A8A3E}
-.loadbar.on i{animation:lbar 1.3s linear 1 forwards}
-.loadbar i:nth-child(2){animation-delay:.11s}.loadbar i:nth-child(3){animation-delay:.22s}
-@keyframes lbar{0%{left:-40px}100%{left:calc(150px*var(--k))}}
+.loadbar i{position:absolute;top:calc(6px*var(--k));left:calc(-10px*var(--k));width:calc(9px*var(--k));height:calc(8px*var(--k));background:var(--sig);box-shadow:inset calc(2px*var(--k)) calc(2px*var(--k)) 0 #C9F0BE,inset -2px -2px 0 #4A8A3E}
+.loadbar.on i{animation:lbar .8s linear 1 forwards}
+.loadbar i:nth-child(2){animation-delay:.07s}.loadbar i:nth-child(3){animation-delay:.14s}
+@keyframes lbar{0%{left:calc(-10px*var(--k))}100%{left:calc(150px*var(--k))}}
 .copy{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + calc(20px*var(--k)));font-size:calc(10.5px*var(--k));line-height:1.45;color:var(--g1);opacity:.75}
 .copy.r{right:calc(20px*var(--k));text-align:right}
 .copy.l{left:calc(20px*var(--k));display:flex;align-items:center;gap:calc(6px*var(--k));direction:rtl}
@@ -791,16 +791,16 @@ const hgOpen=hourglass($('#hg-open'),6);
   window.MINITURN=()=>{for(let k=0;k<3;k++)if(HG[(i+k)%HG.length].a)return true;return false};const step=()=>{if(document.getElementById('appbar').classList.contains('on'))draw();setTimeout(()=>{i=(i+1)%HG.length;step()},HG[i].ms)};draw();step()}
 
 const intro=(()=>{const dots=$('#introDots'),cur=$('#introCur'),hg=$('#hg-open'),logo=$('#logoT'),l1=$('#l1'),l2=$('#l2'),enter=$('#enter'),bar=$('#loadbar');let done=false,skip=false;
-  const TXT=[[logo,'זמן מת',140],[l1,'גללת מספיק.',90],[l2,'קח לך רגע של שקט.',95]];
+  const TXT=[[logo,'זמן מת',100],[l1,'גללת מספיק.',60],[l2,'קח לך רגע של שקט.',62]];
   const w=ms=>skip?Promise.resolve():sleep(ms);
   function final(){if(done)return;dots.className='dots';cur.classList.remove('on');hg.style.opacity=1;for(const [el,t] of TXT)el.textContent=t;const c=document.createElement('span');c.className='tcur';l2.appendChild(c);bar.classList.remove('on');enter.classList.add('on');SFX.appear();hgOpen.start();done=true}
-  async function play(){if(done){hgOpen.start();return}setTimeout(()=>{if(!done)final()},9000);
+  async function play(){if(done){hgOpen.start();return}setTimeout(()=>{if(!done)final()},14000);
     dots.className='dots typing once';SFX.dots();await w(1300);if(done)return;dots.className='dots';
     const c=document.createElement('span');c.className='tcur';
-    hg.style.opacity=1;if(!skip)await hgOpen.reveal(1200);if(done)return;await w(500);if(done)return;hgOpen.start();await w(700);if(done)return;
-    for(const [el,t,ms] of TXT){if(done)return;el.textContent='';const tx=document.createTextNode('');el.append(tx,c);await w(250);
+    hg.style.opacity=1;if(!skip)await hgOpen.reveal(750);if(done)return;await w(250);if(done)return;hgOpen.start();await w(400);if(done)return;
+    for(const [el,t,ms] of TXT){if(done)return;el.textContent='';const tx=document.createTextNode('');el.append(tx,c);await w(150);
       for(const ch of t){if(skip||done)break;tx.data+=ch;if(ch!==' ')(el===logo?SFX.keyBig():SFX.key(1.2));await sleep(ms)}if(done)return;tx.data=t}
-    await w(500);if(done)return;bar.classList.add('on');await w(1450);if(!done)final()}
+    await w(200);if(done)return;bar.classList.add('on');await w(950);if(!done)final()}
   // the first touch only wakes the sound (phones block audio until then); a later touch skips the intro
   $('#s-open').addEventListener('pointerdown',e=>{if(!SFX.heard()){return}if(!done&&!e.target.closest('#enter')){skip=true;final()}});
   return {play}})();
