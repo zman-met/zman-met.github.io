@@ -76,10 +76,10 @@ body{font:calc(16px*var(--k))/1.6 Arial,'Arial Hebrew',ArialLike,sans-serif;user
 /* the offer window: a check box on the right, buttons on the left */
 .pw .pfoot{display:flex;flex-direction:column;align-items:flex-end;gap:calc(10px*var(--k));margin-top:calc(4px*var(--k))}
 .pw .pfoot .pbtn{direction:ltr;justify-content:flex-start;margin:0}
-.pw .pchk{display:flex;align-items:center;gap:calc(7px*var(--k));padding:0 calc(10px*var(--k));font-size:calc(13px*var(--k));color:var(--ink);cursor:pointer;pointer-events:auto;user-select:none;-webkit-user-select:none}
+.pw .pchk{display:flex;align-items:center;gap:calc(8px*var(--k));padding:0 calc(10px*var(--k));font-size:calc(15px*var(--k));font-weight:700;color:var(--ink);cursor:pointer;pointer-events:auto;user-select:none;-webkit-user-select:none}
 .pw .pchk input{position:absolute;opacity:0;width:0;height:0}
-.pw .pchk i{width:calc(16px*var(--k));height:calc(16px*var(--k));flex:none;background:#F2F4EF;border:calc(2px*var(--k)) solid var(--ink);box-shadow:inset calc(1px*var(--k)) calc(1px*var(--k)) 0 #8A9188;position:relative}
-.pw .pchk input:checked+i::after{content:'';position:absolute;left:calc(3px*var(--k));top:0;width:calc(5px*var(--k));height:calc(9px*var(--k));border:solid var(--ink);border-width:0 calc(3px*var(--k)) calc(3px*var(--k)) 0;transform:rotate(45deg)}
+.pw .pchk i{width:calc(20px*var(--k));height:calc(20px*var(--k));flex:none;display:grid;place-items:center;background:#F2F4EF;border:calc(2px*var(--k)) solid var(--ink);box-shadow:inset calc(1px*var(--k)) calc(1px*var(--k)) 0 #8A9188;position:relative}
+.pw .pchk input:checked+i::after{content:'';width:calc(12px*var(--k));height:calc(10px*var(--k));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath fill='%231D211E' d='M6 0h1v2h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-2h1v1h1v1h1v-1h1v-1h1v-1h1z'/%3E%3C/svg%3E") center/contain no-repeat;image-rendering:pixelated}
 .pw .down,.pw .mini.down{transform:translate(calc(2px*var(--k)),calc(2px*var(--k)))!important;box-shadow:inset calc(2px*var(--k)) calc(2px*var(--k)) 0 rgba(0,0,0,.35)!important;filter:brightness(.92)}
 #app.ovlon .tcur2,#app.ovlon .screen .tcur{visibility:hidden!important}
 #appbar #hg-mini.shake{animation:hgshake .9s steps(1) var(--hn,1)}
@@ -103,7 +103,7 @@ body{font:calc(16px*var(--k))/1.6 Arial,'Arial Hebrew',ArialLike,sans-serif;user
 .pw p{margin:0;color:var(--ink);font-size:calc(16px*var(--k));line-height:1.28;font-weight:700;text-shadow:calc(1px*var(--k)) calc(1px*var(--k)) 0 var(--hi)}
 .pw p small{font-weight:400;text-shadow:none;display:block;margin-top:calc(5px*var(--k));font-size:calc(10px*var(--k));color:#4D544E;direction:ltr;text-align:right}
 .pw .pbtn{display:flex;justify-content:flex-start;padding:calc(4px*var(--k)) calc(10px*var(--k)) 0}
-.pw .pbtn button{font-size:calc(13px*var(--k));font-weight:700;color:var(--ink);padding:calc(7px*var(--k)) calc(14px*var(--k))}
+.pw .pbtn button{font-size:calc(16px*var(--k));font-weight:700;color:var(--ink);padding:calc(7px*var(--k)) calc(14px*var(--k))}
 .pw .tcur2{background:var(--ink)!important}
 #appbar .ttl{position:absolute;left:calc(14px*var(--k));top:calc(env(safe-area-inset-top,0px) + calc(10px*var(--k)));height:calc(38px*var(--k));display:flex;align-items:center;gap:calc(9px*var(--k));font-size:calc(15px*var(--k));font-weight:700;color:#B3BAB1;letter-spacing:.01em;white-space:nowrap}
 #appbar #ttl{display:inline-block}
@@ -464,12 +464,12 @@ const PROG=[["...............", "...............", "...............", ".........
 const PICON={star:PROG[1],trophy:PROG[9]};
 function pixPaint(x,rows,px,pal){const on=(a,b)=>rows[b]&&rows[b][a]==='A';rows.forEach((r,b)=>[...r].forEach((c,a)=>{if(c==='S'){x.fillStyle='#FFE7A8';x.fillRect(a*px,b*px,px,px);return}if(c!=='A')return;const lit=!on(a,b-1)||!on(a-1,b),dark=!on(a,b+1)||!on(a+1,b);x.fillStyle=lit&&!dark?pal[0]:dark&&!lit?pal[2]:pal[1];x.fillRect(a*px,b*px,px,px)}))}
 const mkPop=box=>{let cur=null,tid=0;
-  function close(){if(!cur)return;const w=cur;cur=null;w.classList.add('out');setTimeout(()=>w.remove(),240)}
+  function close(now){if(!cur)return;const w=cur;cur=null;if(now){w.remove();return}w.classList.add('out');setTimeout(()=>w.remove(),240)}
   async function show(title,txt,src='',{btn=null,onbtn=null,btns=null,hold=null,quiet=false,icon=null,instant=false,check='',onclose=null}={}){close();const my=++tid;if(btn&&!btns)btns=[[btn,onbtn]];
     const w=document.createElement('div');w.className='pw lift';w.innerHTML=`<div class="slab"><div class="well ptb"><span>${title}</span><i class="slab sm mini"><svg viewBox="0 0 7 7" width="8" height="8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h1v1h1v1h1v1h1v-1h1v-1h1v-1h1v1h-1v1h-1v1h-1v1h1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1v1h-1v1h-1v1h-1v-1h1v-1h1v-1h1v-1h-1v-1h-1v-1h-1z"/></svg></i></div><div class="pb">${icon?'<canvas class="phg"></canvas>':''}<p></p></div>${btns?`<div class="pfoot"><div class="pbtn">${btns.map(b=>`<button class="slab sm">${b[0]}</button>`).join('')}</div>${check?`<label class="pchk"><input type="checkbox"><i></i><span>${check}</span></label>`:''}</div>`:''}</div>`;
     if(instant)w.classList.add('calm');box.appendChild(w);cur=w;if(icon){const m=typeof icon==='string'?PICON[icon]:icon,c=w.querySelector('.phg');c.width=m[0].length*3;c.height=m.length*3;pixPaint(c.getContext('2d'),m,3,palOf('#F2B84B').f)}if(!quiet)SFX.chime();
-    w.querySelector('.mini').addEventListener('click',e=>{e.stopPropagation();SFX.click();const m=e.currentTarget;m.classList.add('down');setTimeout(()=>{close();onclose&&onclose()},150)});
-    if(btns)w.querySelectorAll('.pbtn button').forEach((b,k)=>b.addEventListener('click',e=>{e.stopPropagation();SFX.click();b.classList.add('down');const chk=w.querySelector('.pchk input');setTimeout(()=>{close();onclose&&onclose(chk&&chk.checked);btns[k][1]&&btns[k][1]()},80)}));
+    w.querySelector('.mini').addEventListener('click',e=>{e.stopPropagation();SFX.click();const m=e.currentTarget;m.classList.add('down');setTimeout(()=>{close(true);onclose&&onclose()},110)});
+    if(btns)w.querySelectorAll('.pbtn button').forEach((b,k)=>b.addEventListener('click',e=>{e.stopPropagation();if(w._done)return;w._done=true;SFX.click();b.classList.add('press');const chk=w.querySelector('.pchk input');setTimeout(()=>{close(true);onclose&&onclose(chk&&chk.checked);btns[k][1]&&btns[k][1]()},120)}));
     const sl=ms=>new Promise(r=>setTimeout(r,ms)),ok=()=>my===tid&&cur===w;
     if(instant){const p=w.querySelector('p');p.textContent=txt;if(src){const sm=document.createElement('small');sm.textContent=src;p.append(sm)}}else{await sl(380);await typeInto(w.querySelector('p'),txt,src,ok,ms=>sl(ms*.55))}if(!ok())return;
     if(btns&&hold===null)return;await sl(hold||3200+txt.length*35);if(ok())close()}
@@ -487,7 +487,7 @@ function summary(){if(SUMMED||DONE.size<EXP.length||OFFER||OVL||document.getElem
   PPOP.show('כל הכבוד!','עברת את כל חמש החוויות. בלי פיד, בלי סרטון הבא, רק קשב. היום זה כבר לא מובן מאליו.','',{icon:'trophy',quiet:true,btns:[['להישאר',null],['להדפסת קבלה',()=>finish()]],onclose:()=>{OFFER=false;POFF=performance.now();HOLDT=performance.now()+400}});const g=document.querySelector('#ppop .pw:last-child');g&&g.classList.add('gold');return true}
 function progress(title,txt,icon='star',ready=false){if(ready&&EXP.some(e=>e[0]===cur))DONE.add(cur);if(summary())return;if(NOOFFER||OFFER||OVL||document.getElementById('rcpt').classList.contains('on'))return;
   if(PCOUNT===0?!ready:performance.now()-POFF<((cur==='x-snake'||cur==='x-pong')?90000:180000))return;PCOUNT++;POFF=performance.now();OFFER=true;SFX.reward();POP.close();
-  PPOP.show(title,txt,'',{icon:'trophy',quiet:true,check:'אל תפריע לי יותר',btns:[['להישאר',null],['לחוויה הבאה',goNext]],onclose:c=>{OFFER=false;if(c)NOOFFER=true;HOLDT=performance.now()+400}})}
+  PPOP.show(title,txt,'',{icon:'trophy',quiet:true,check:'לא להפריע יותר',btns:[['להישאר',null],['לחוויה הבאה',goNext]],onclose:c=>{OFFER=false;if(c)NOOFFER=true;HOLDT=performance.now()+400}})}
 let NEXTIN=false;function goNext(){const i=EXP.findIndex(e=>e[0]===cur);if(i<0)return;NEXTIN=true;go(EXP[(i+1)%EXP.length][0])}
 // tiny encouraging notes in the games
 const MISS=['פספסת? אנחנו פה. עוד ניסיון.','אין מה לדאוג, כאן אין מפסידים. רק מנצחים.','לא נורא. אף אחד לא סופר כאן.'];
