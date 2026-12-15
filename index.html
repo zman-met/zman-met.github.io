@@ -942,11 +942,11 @@ const VIEW=(()=>{const cv=$('#view canvas'),rc=$('#view canvas.rain');let PX=4;l
       else if(f.k==='cat'){const st=Math.floor(sec*5+f.ph)%2;draw(['m...mm','.mmmm.',st?'.m..m.':'..mm..'],0,0)}
       else if(f.k==='walker'){const st=Math.floor(sec*4+f.ph)%2,legs=st?['p.p','p.p']:['.p.','.p.'];draw(['.H.','.S.','CCC','.C.','.p.',...legs],0,0);draw(st?['....dd','d...de','.dddd.','.d..d.']:['....dd','d...de','.dddd.','d....d'],7,0)}
       if(f.x<-40||f.x>LW+40)folk.splice(folk.indexOf(f),1)}}
-  // the bonus: after five minutes at the window, someone walks by, a saucer comes down, the sky goes dark,
+  // the bonus: after two minutes at the window, someone walks by, a saucer comes down, the sky goes dark,
   // a green beam takes them up with a crackle, and it all flies off as if nothing happened
   let UFO=null;
   function ufo(sec,dt,night,dk){
-    if(!UFO&&!window.UFOSEEN&&VBASE+sec>=300&&!rainOn){UFO={t:sec,x:-6,dir:1,snd:0}}
+    if(!UFO&&!window.UFOSEEN&&VBASE+sec>=120&&!rainOn){UFO={t:sec,x:-6,dir:1,snd:0}}
     if(!UFO)return;const a=sec-UFO.t,cx=Math.round(LW*.27),gx=Math.max(0,Math.min(LW-1,Math.round(UFO.x))),gy=hy(LH*.72,5,.035,4,gx)+Math.round(LH*.13),c=x=>mixC(x,'#1A1F1C',dk*.85);
     if(a<6)UFO.x=-6+(cx+6)*Math.min(1,a/5.6);
     const dim=a<6?0:a<9?(a-6)/3*.6:a<16?.6:a<20?.6*(1-(a-16)/4):0;if(dim>0){ctx.fillStyle='rgba(8,12,10,'+dim.toFixed(3)+')';ctx.fillRect(0,0,LW,LH)}
